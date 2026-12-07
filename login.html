@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход через TikTok — SignalTG</title><link rel="stylesheet" href="/style.css"></head><body>
+<h1>Вход через TikTok</h1>
+<p>Нажмите кнопку, чтобы разрешить SignalTG публиковать видео и фото в ваш аккаунт TikTok. Мы запрашиваем только: базовую информацию профиля, загрузку и публикацию контента.</p>
+<p><a class="btn" id="go" href="#">Продолжить с TikTok</a></p>
+<script>
+const CLIENT_KEY = "aw1cgwxzuwlxhbd0";
+const REDIRECT = location.origin + "/callback/";
+document.getElementById("go").onclick = (e) => {
+  e.preventDefault();
+  const state = Math.random().toString(36).slice(2);
+  sessionStorage.setItem("tt_state", state);
+  const p = new URLSearchParams({client_key: CLIENT_KEY, response_type: "code",
+    scope: "user.info.basic,video.upload,video.publish", redirect_uri: REDIRECT, state});
+  location.href = "https://www.tiktok.com/v2/auth/authorize/?" + p;
+};
+</script>
+<footer><a href="/">На главную</a></footer></body></html>
